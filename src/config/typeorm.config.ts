@@ -24,7 +24,15 @@ const isProduction =
     process.env.API_MCP_MANAGER_NODE_ENV === 'production' ||
     process.env.API_MCP_MANAGER_DATABASE_ENV === 'production';
 
-const sslConfig = isProduction ? { rejectUnauthorized: false } : false;
+const isSslEnabled =
+    isProduction && process.env.API_MCP_MANAGER_DB_SSL !== 'false';
+
+console.log('DEBUG: SSL Configuration Check');
+console.log(`DEBUG: isProduction=${isProduction}`);
+console.log(`DEBUG: API_MCP_MANAGER_DB_SSL=${process.env.API_MCP_MANAGER_DB_SSL}`);
+console.log(`DEBUG: isSslEnabled=${isSslEnabled}`);
+
+const sslConfig = isSslEnabled ? { rejectUnauthorized: false } : false;
 
 const dataSourceConfig: DataSourceOptions = {
     type: 'postgres',
